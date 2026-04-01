@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 
 function Home() {
   const [characters, setCharacters] = useState([])
   const [info, setInfo] = useState({})
-  const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [retry, setRetry] = useState(0)
+  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+
+  const page = parseInt(searchParams.get('page') || '1')
 
   useEffect(() => {
     setLoading(true)
@@ -63,9 +65,9 @@ function Home() {
         ))}
       </div>
       <div className="pagination">
-        <button onClick={() => setPage(p => p - 1)} disabled={!info.prev || loading}>Précédent</button>
+        <button onClick={() => setSearchParams({ page: page - 1 })} disabled={!info.prev || loading}>Précédent</button>
         <span>Page {page}</span>
-        <button onClick={() => setPage(p => p + 1)} disabled={!info.next || loading}>Suivant</button>
+        <button onClick={() => setSearchParams({ page: page + 1 })} disabled={!info.next || loading}>Suivant</button>
       </div>
     </>
   )

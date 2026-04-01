@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { useFormik } from 'formik'
 import { toFormikValidationSchema } from 'zod-formik-adapter'
 import { z } from 'zod'
@@ -13,6 +13,7 @@ const schema = z.object({
 
 function CharacterDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const [character, setCharacter] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -64,6 +65,8 @@ function CharacterDetail() {
 
   return (
     <div className="detail-container">
+      <button onClick={() => navigate(-1)} className="btn-close" style={{ marginBottom: '1rem' }}>← Retour</button>
+
       <div className="detail-card">
         <img src={character.image} alt={character.name} />
         <div className="detail-info">
